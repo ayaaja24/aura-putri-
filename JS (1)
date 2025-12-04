@@ -1,0 +1,73 @@
+let dataBarang = [];
+
+function tambahBarang() {
+    let nama = document.getElementById("nama").value;
+    let harga = parseInt(document.getElementById("harga").value);
+    let jumlah = parseInt(document.getElementById("jumlah").value);
+
+    if (!nama || !harga || !jumlah) {
+        alert("Isi semua field!");
+        return;
+    }
+
+    dataBarang.push({
+        nama: nama,
+        harga: harga,
+        jumlah: jumlah,
+        subtotal: harga * jumlah
+    });
+
+    tampilkanBarang();
+    resetInput();
+}
+
+function tampilkanBarang() {
+    let list = document.getElementById("list-barang");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    dataBarang.forEach((item, index) => {
+        total += item.subtotal;
+
+        list.innerHTML += `
+            <tr>
+                <td>${item.nama}</td>
+                <td>${item.harga}</td>
+                <td>${item.jumlah}</td>
+                <td>${item.subtotal}</td>
+                <td>
+                    <button class="btn-edit" onclick="editBarang(${index})">Edit</button>
+                    <button class="btn-hapus" onclick="hapusBarang(${index})">Hapus</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("total").innerText = "Total: Rp " + total;
+}
+
+function editBarang(index) {
+    let item = dataBarang[index];
+
+    document.getElementById("nama").value = item.nama;
+    document.getElementById("harga").value = item.harga;
+    document.getElementById("jumlah").value = item.jumlah;
+
+    // hapus data lama dulu
+    dataBarang.splice(index, 1);
+
+    // update tampilan
+    tampilkanBarang();
+}
+
+function hapusBarang(index) {
+    dataBarang.splice(index, 1);
+    tampilkanBarang();
+}
+
+function resetInput() {
+    document.getElementById("nama").value = "";
+    document.getElementById("harga").value = "";
+    document.getElementById("jumlah").value = "";
+}
